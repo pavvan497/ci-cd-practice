@@ -1,7 +1,9 @@
-name: First CI Pipeline
+name: Spring Boot CI
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
 
 jobs:
@@ -9,11 +11,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print message
-        run: echo "My first CI pipeline"
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-      - name: Check Java version
-        run: java -version
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: learnBackend/pom.xml
 
-      - name: Check Maven version
-        run: mvn -version
+      - name: Build and test
+        working-directory: learnBackend
+        run: mvn clean verify
