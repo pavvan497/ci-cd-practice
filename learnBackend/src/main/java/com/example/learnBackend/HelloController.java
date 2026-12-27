@@ -7,6 +7,6 @@ public class HelloController {
 
     @GetMapping("/hello")
     public String hello() {
-        return "CI/CD is working!";c
+        return "CI/CD is working!";
     }
 }
