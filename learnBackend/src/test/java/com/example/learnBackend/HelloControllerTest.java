@@ -11,6 +11,6 @@ class HelloControllerTest {
 
         String result = controller.hello();
 
-        assertEquals("Hello World", result);
+        assertEquals("CI/CD is working!", result);
     }
 }
