@@ -25,3 +25,8 @@ jobs:
       - name: Build and test
         working-directory: learnBackend
         run: mvn clean verify
+
+      - name: Build Docker image
+        working-directory: learnBackend
+        run: docker build -t learn-backend:latest .
+
